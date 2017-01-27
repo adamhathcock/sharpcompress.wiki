@@ -8,7 +8,7 @@ using (Stream stream = File.OpenRead(@"C:\Code\sharpcompress.rar"))
 		if (!reader.Entry.IsDirectory)
 		{
 			Console.WriteLine(reader.Entry.Key);
-			reader.WriteEntryToDirectory(@"C:\temp", ExtractOptions.ExtractFullPath | ExtractOptions.Overwrite);
+			reader.WriteEntryToDirectory(@"C:\temp", new ExtractionOptions() { ExtractFullPath = true, Overwrite = true });
 		}
 	}
 }
@@ -21,7 +21,7 @@ foreach (var entry in archive.Entries)
 	if (!entry.IsDirectory)
 	{
 		Console.WriteLine(entry.Key);
-		entry.WriteToDirectory(@"C:\temp", ExtractOptions.ExtractFullPath | ExtractOptions.Overwrite);
+		entry.WriteToDirectory(@"C:\temp", new ExtractionOptions() { ExtractFullPath = true, Overwrite = true });
 	}
 }
 ```
