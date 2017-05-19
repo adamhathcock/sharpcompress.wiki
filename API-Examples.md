@@ -29,7 +29,7 @@ foreach (var entry in archive.Entries)
 ```CSharp
 using (var archive = ZipArchive.Create())
 {
-	archive.AddAllFromDirectoryEntry(@"C:\\source");
+	archive.AddAllFromDirectory(@"C:\\source");
 	archive.SaveTo("@C:\\new.zip");
 }
 ```
