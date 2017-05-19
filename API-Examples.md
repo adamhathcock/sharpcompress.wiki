@@ -29,8 +29,8 @@ foreach (var entry in archive.Entries)
 ```CSharp
 using (var archive = ZipArchive.Create())
 {
-	archive.AddAllFromDirectory(@"C:\\source");
-	archive.SaveTo("@C:\\new.zip");
+	archive.AddAllFromDirectory(@"C:\source");
+	archive.SaveTo(@"C:\new.zip");
 }
 ```
 ### Creating Zip with Writer API
