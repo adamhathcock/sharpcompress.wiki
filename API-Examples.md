@@ -36,7 +36,7 @@ using (var archive = ZipArchive.Create())
 ### Creating Zip with Writer API
 ```CSharp
 using (var zip = File.OpenWrite("C:\\test.zip"))
-using (var zipWriter = WriterFactory.Open(ArchiveType.Zip, zip))
+using (var zipWriter = WriterFactory.Open(zip, ArchiveType.Zip, CompressionType.Deflate))
 {
      foreach (var filePath in filesList)
      {
