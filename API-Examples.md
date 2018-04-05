@@ -46,14 +46,9 @@ using (var zipWriter = WriterFactory.Open(ArchiveType.Zip, zip))
 ```
 ### Creating tar.bz2 with Writer API
 ```CSharp
-using (Stream stream = File.OpenWrite(tarPath))
-using (var writer = WriterFactory.Open(ArchiveType.Tar, stream))
+using (Stream stream = File.OpenWrite(tarbz2Path))
+using (var writer = WriterFactory.Open(stream, ArchiveType.Tar, CompressionType.BZip2))
 {
 	writer.WriteAll(filesPath, "*", SearchOption.AllDirectories);
-}
-using (Stream stream = File.OpenWrite(tarbz2Path))
-using (var writer = WriterFactory.Open(ArchiveType.BZip2, stream))
-{
-	writer.Write("Tar.tar", tarPath);
 }
 ```
